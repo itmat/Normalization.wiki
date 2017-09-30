@@ -30,4 +30,5 @@ PORT offers two types of normalization: **GENE** and **EXON-INTRON-JUNCTION** le
 <img src="http://itmat.data.s3.amazonaws.com/PORT/PORT_for_paper17.small.png">
 </p>
 
-
+----
+next: [Getting started](https://github.com/itmat/Normalization/wiki/Getting-started)
