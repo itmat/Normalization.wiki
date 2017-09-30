@@ -1,12 +1,12 @@
 ----
 
-1. [**Installation**](wiki#1-installation)       
-    a. [Installing PORT](wiki#a-installing-port)      
-    b. [Installing sam2cov](wiki#b-installing-sam2cov)    
-2. [**Input requirements**](wiki#2-input-requirements)  
-    a. [Input files](wiki#a-input-files)   
-    b. [Input directory structure](wiki#b-input-directory-structure)   
-    c. [Configuration file](wiki#c-configuration-file)   
+1. [**Installation**](https://github.com/itmat/Normalization/wiki/Getting-started#1-installation)       
+    a. [Installing PORT](https://github.com/itmat/Normalization/wiki/Getting-started#a-installing-port)      
+    b. [Installing sam2cov](https://github.com/itmat/Normalization/wiki/Getting-started#b-installing-sam2cov-optional)    
+2. [**Input requirements**](https://github.com/itmat/Normalization/wiki/Getting-started#2-input-requirements)  
+    a. [Input files](https://github.com/itmat/Normalization/wiki/Getting-started#a-input-files)   
+    b. [Input directory structure](https://github.com/itmat/Normalization/wiki/Getting-started#b-input-directory-structure)   
+    c. [Configuration file](https://github.com/itmat/Normalization/wiki/Getting-started#c-configuration-file)   
 ----
 
 ### _1. Installation_
@@ -100,5 +100,5 @@ STUDY
 
 ---- 
 
-next: [How to run PORT](wiki#how-to-run-port)
+next: [How to run PORT](https://github.com/itmat/Normalization/wiki/How-to-run-PORT)
   
