@@ -2,10 +2,13 @@
 
 1. [**Running PORT**](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#1-running-port)    
     a. [Recommended workflow](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#a-recommended-workflow)    
-    b. [Usage](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#b-usage)    
-    c. [Monitoring a PORT run](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#c-monitoring-a-port-run)
-2. [**PORT Output Files**](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#2-port-output-files) 
-
+    b. [Usage](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#b-usage)      
+    c. [Monitoring a PORT run](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#c-monitoring-a-port-run)     
+2. [**PORT Output Files**](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#2-port-output-files)      
+    a. [Normalized feature count spreadsheet](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#a-normalized-feature-count-spreadsheet)          
+    b. [Normalized SAM/BAM](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#b-normalized-sambam)          
+    c. [Normalized Coverage/Junction](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#c-normalized-coveragejunction)           
+    d. [Normalization Factors Statistics](https://github.com/itmat/Normalization/wiki/How-to-run-PORT#d-normalization-factors-statistics)           
 ----
 
 ### _1. Running PORT_
@@ -95,12 +98,12 @@ Use this if you have a job that crashed or stopped. This resumes a job at "&lt;s
 
 [Normalization Parameters]    
     
-**-cutoff_highexp &lt;n>** 
+**-cutoff_highexp &lt;n>**                
 This option sets the cutoff % value to identify highly expressed genes/exons/introns.    
 The script will consider individual features (genes/exons/introns) accounting for greater than n(%) of the total reads as high expressers. The pipeline will remove the reads mapping to those features.    
 (Default = 100; with the default cutoff, features (genes/exons/introns) expressed >3% will be reported, but will not remove any reads)    
     
-**-cutoff_lowexp &lt;n>** 
+**-cutoff_lowexp &lt;n>**         
 This option set the cutoff counts to identify low expressers in the final spreadsheets (exon, intron, junction and gene).    The script will remove features with sum of counts less than the set value from all samples.    
 (Default = 0; with the default cutoff, features with sum of counts = 0 will be removed from all samples)    
     
@@ -132,4 +135,60 @@ All PORT job names begin with the unique `STUDY` name (e.g. "STUDY.get_total_num
 
 
 ### _2. PORT Output Files_
+Once PORT finishes, your directory structure will look like this if you run both Gene and Exon-Intron-Junction Normalization (If your data are stranded, each FINAL_SAM directory will have sense and antisense directory inside). You may use '-alt_out' option to output NORMALIZED_DATA to an alternate location.
+    
+<pre>
+STUDY
+│── READS
+│   ├── sample1
+│   ├── sample2
+│   ├── sample3
+│   └── sample4
+├── STATS
+│   ├── EXON_INTRON_JUNCTION
+│   └── GENE
+│── NORMALIZED_DATA
+│   ├── EXON_INTRON_JUNCTION
+│   │   ├── COV
+│   │   ├── FINAL_SAM
+│   │   │   ├── exonmappers
+│   │   │   ├── intergenicmappers
+│   │   │   ├── intronmappers
+│   │   │   └── exon_inconsistent 
+│   │   ├── JUNCTIONS
+│   │   └── SPREADSHEETS
+│   └── GENE
+│       ├── COV
+│       ├── FINAL_SAM
+│       ├── JUNCTIONS
+│       └── SPREADSHEETS
+│── logs
+└── shell_scripts
+</pre>
+    
+#### a. Normalized feature count spreadsheet
+[Exon-Intron-Junction]    
+- PORT outputs feature (exon, intron, junctions) counts spreadsheets to `STUDY/NORMALIZED_DATA/EXON_INTRON_JUNCTION/SPREADSHEETS`. 
+- FINAL MIN spreadsheet has counts from Unique reads and FINAL MAX spreadsheet has counts from Unique+Non-Unique reads. 
+- If the data are stranded, you will find sense and antisense spreadsheets for exon and intron counts.
 
+[Gene]    
+- PORT outputs gene counts spreadsheets to `STUDY/NORMALIZED_DATA/GENE/SPREADSHEETS`. 
+- FINAL MIN spreadsheet has counts from Unique reads that only map to one gene and FINAL MAX spreadsheet has counts from Unique+Non-Unique reads/multiple gene mappers. 
+- If the data are stranded, you will find sense and antisense spreadsheets.
+
+#### b. Normalized SAM/BAM
+[Exon-Intron-Junction]    
+- PORT outputs normalized exonmappers, intronmappers, intergenicmappers and exon inconsistent (exonmappers with inconsistent junctions) files to `STUDY/NORMALIZED_DATA/EXON_INTRON_JUNCTION/FINAL_SAM` directory. 
+- If the data are stranded, you will find sense and antisense exonmappers and intronmappers.    
+    
+[Gene]    
+- PORT outputs normalized genemappers to `STUDY/NORMALIZED_DATA/GENE/FINAL_SAM` directory. 
+- If the data are stranded, you will find sense and antisense genemappers.    
+
+#### c. Normalized Coverage/Junction
+Coverage (`STUDY/NORMALIZED_DATA/*/COV`) and Junctions (`STUDY/NORMALIZED_DATA/*/JUNCTION`) files are generated from uniquely merged sam files for each sample and can be used for data visualization.
+
+#### d. Normalization Factors Statistics
+- `STUDY/STATS/*_normalization_factors.txt` file provides summary statistics of the [normalization factors](https://github.com/itmat/Normalization/wiki#about-port) used. 
+- Percentage of reads mapping to each chromosome (`STUDY/STATS/percent_reads_chr*txt`) and percentage of highly expressed features (`STUDY/STATS/*/percent_high_expresser_*.txt`) are also provided for both normalization types.
