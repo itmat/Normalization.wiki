@@ -100,7 +100,7 @@ Use this if you have a job that crashed or stopped. This resumes a job at "&lt;s
     
 **-cutoff_highexp &lt;n>**                
 This option sets the cutoff % value to identify highly expressed genes/exons/introns.    
-The script will consider individual features (genes/exons/introns) accounting for greater than n(%) of the total reads as high expressers. The pipeline will remove the reads mapping to those features.    
+The script will consider individual features (genes/exons/introns) accounting for greater than n(%) of the total reads as high expressers. The pipeline will normalize the reads mapping to those features separately.    
 (Default = 100; with the default cutoff, features (genes/exons/introns) expressed >3% will be reported, but will not remove any reads)    
     
 **-cutoff_lowexp &lt;n>**         
