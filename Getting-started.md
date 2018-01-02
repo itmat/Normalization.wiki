@@ -44,6 +44,8 @@ You can download sam2cov from  [https://github.com/khayer/sam2cov](https://githu
     - aligner options to use for PORT compatibility:
         - STAR v2.5.1a or newer: use "--outSAMunmapped Within KeepPairs" option.<br>use "--outSAMtype BAM Unsorted" for bam output.
         - GSNAP 2015-12-31.v6 or newer: use "-A sam", "--ordered" and "--add-paired-nomappers" option.
+- **Paired-End data: Read pairs need to have same read ids.
+
 ##### iii. Gene information file
 - Gene information file with required suffixes need to be provided. 
     - The required suffixes are: **name, chrom, strand, txStart, txEnd, exonStarts, exonEnds, name2, geneSymbol, ensemblToGeneName.value.**
