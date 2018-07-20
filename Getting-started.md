@@ -28,6 +28,10 @@ Currently, sam2cov only supports reads aligned with [RUM](https://github.com/itm
 You can download sam2cov from  [https://github.com/khayer/sam2cov](https://github.com/khayer/sam2cov#sam2cov)
 > Please make sure you have the latest version of sam2cov.
 
+#### c. Installing samtools
+
+You can download samtools from [http://samtools.sourceforge.net/](http://samtools.sourceforge.net/)
+
 ---
 
 ### _2. Input requirements_
